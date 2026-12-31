@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack | Fitness Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <h2>FitTrack</h2>
+    <div class="profile">My Fitness Dashboard</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <div>
+            <h1>Fitness Overview</h1>
+            <p>Monitor your daily activities and achieve your fitness goals.</p>
+        </div>
+        <p id="currentDate"></p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Steps</p>
+            <h2 id="steps">0</h2>
+            <span>Steps completed today</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Calories Burned</p>
+            <h2 id="calories">0</h2>
+            <span>Calories today (kcal)</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Workout Duration</p>
+            <h2 id="duration">0 min</h2>
+            <span>Total active time today</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Workouts</p>
+            <h2 id="workouts">0</h2>
+            <span>Activities completed today</span>
+        </div>
+
+    </section>
+
+    <section class="dashboard-grid">
+
+        <div class="panel">
+            <h2>Daily Goals</h2>
+
+            <div class="goal">
+                <div class="goal-info">
+                    <span>Steps</span>
+                    <span id="stepGoalText">0 / 10,000</span>
+                </div>
+                <div class="progress">
+                    <div id="stepProgress"></div>
+                </div>
+            </div>
+
+            <div class="goal">
+                <div class="goal-info">
+                    <span>Calories</span>
+                    <span id="calGoalText">0 / 500</span>
+                </div>
+                <div class="progress">
+                    <div id="calProgress"></div>
+                </div>
+            </div>
+
+            <div class="goal">
+                <div class="goal-info">
+                    <span>Workout Time</span>
+                    <span id="timeGoalText">0 / 60 min</span>
+                </div>
+                <div class="progress">
+                    <div id="timeProgress"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Weekly Activity</h2>
+            <p class="subtitle">Daily steps during the last 7 days</p>
+            <div id="weeklyChart" class="chart"></div>
+        </div>
+
+    </section>
+
+    <section class="dashboard-grid">
+
+        <div class="panel">
+            <h2>Log New Activity</h2>
+
+            <form id="activityForm">
+
+                <label for="exercise">Exercise Type</label>
+                <select id="exercise" required>
+                    <option value="">Select exercise</option>
+                    <option>Walking</option>
+                    <option>Running</option>
+                    <option>Cycling</option>
+                    <option>Gym Workout</option>
+                    <option>Yoga</option>
+                    <option>Swimming</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="stepsInput">Steps Completed</label>
+                <input type="number" id="stepsInput"
+                    min="0" value="0" required>
+
+                <label for="caloriesInput">Calories Burned (kcal)</label>
+                <input type="number" id="caloriesInput"
+                    min="0" required>
+
+                <label for="durationInput">Duration (minutes)</label>
+                <input type="number" id="durationInput"
+                    min="1" required>
+
+                <button type="submit">Add Activity</button>
+
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>Activity History</h2>
+            <div id="activityList">
+                <p class="empty">No activities recorded yet.</p>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>FitTrack Fitness Tracker | Stay Consistent. Stay Healthy.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
